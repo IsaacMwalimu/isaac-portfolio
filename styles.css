@@ -201,6 +201,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .stack { margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--line); font: 400 13px/1.6 var(--label); color: var(--muted); }
 .link-arrow { display: inline-flex; gap: 6px; margin-top: 18px; font-weight: 500; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .link-arrow:hover { color: var(--ink); }
+.case-links { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.case-note { margin-top: 18px; font: 500 13px/1.4 var(--label); color: var(--muted); }
 
 /* Visual frames */
 .case-visual {
@@ -282,12 +284,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .more { border-top: 1px solid var(--line); padding-top: clamp(40px, 6vw, 64px); }
 .more-title { font: 600 12px/1 var(--label); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 12px; }
 .more-list li {
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) 150px; gap: 24px; align-items: baseline;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) 150px 112px; gap: 24px; align-items: baseline;
   padding: 20px 0; border-bottom: 1px solid var(--line);
 }
 .more-name { font: 400 20px/1.25 var(--serif); letter-spacing: -.02em; }
 .more-desc { color: var(--ink-2); font-size: 15.5px; }
 .more-stack { font: 400 12.5px/1 var(--label); color: var(--muted); white-space: nowrap; text-align: right; }
+.more-links { display: flex; justify-content: flex-end; gap: 16px; white-space: nowrap; }
+.more-links a { font: 500 13px/1 var(--label); color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.more-links a:hover { color: var(--ink); }
 .case > * { min-width: 0; }
 
 /* ---------- Services ---------- */
@@ -374,6 +379,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .case-flip .case-visual { order: 0; }
   .more-list li { grid-template-columns: 1fr; gap: 6px; }
   .more-stack { text-align: left; }
+  .more-links { justify-content: flex-start; margin-top: 6px; }
 
   .menu-btn { display: grid; }
   .nav {
