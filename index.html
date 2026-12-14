@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isaac Mwalimu — Full-stack developer</title>
+  <meta name="description" content="Isaac Mwalimu is a full-stack developer in Kenya building websites, mobile apps and business systems for colleges, small businesses and startups.">
+  <meta property="og:title" content="Isaac Mwalimu — Full-stack developer">
+  <meta property="og:description" content="Websites, mobile apps and business systems for colleges, small businesses and startups in Kenya.">
+  <meta property="og:image" content="assets/img/mediacrest-og.jpg">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5d45'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' text-anchor='middle' fill='%23f4f1ea'%3EI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Apply the saved theme before the page paints, so there is no flash. */
+    document.documentElement.classList.add('js');
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Isaac Mwalimu, home">Isaac Mwalimu<span>.</span></a>
+
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Start a project</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch light or dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero wrap">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <p class="eyebrow intro" style="--d:0ms"><span class="dot" aria-hidden="true"></span> Available for new projects · Based in Kenya</p>
+      <h1 class="hero-title" id="heroTitle">
+        I build the <em>websites, apps</em> and <em>business systems</em> that people actually use every day.
+      </h1>
+      <div class="hero-foot intro" style="--d:700ms">
+        <p class="lede">
+          I'm Isaac Mwalimu, a full-stack developer. I've built a college's public website,
+          the ERP its admissions team runs on, a meal-planning app for Kenyan kitchens
+          and a business platform for traders and associations.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">See my work <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#contact">Start a project</a>
+        </div>
+      </div>
+
+      <dl class="facts intro" style="--d:900ms">
+        <div><dt>Shipped</dt><dd>Web, mobile &amp; ERP</dd></div>
+        <div><dt>Clients</dt><dd>Colleges, NGOs, SMEs</dd></div>
+        <div><dt>Payments</dt><dd>M-Pesa &amp; KSh ready</dd></div>
+        <div><dt>Stack</dt><dd>React · Next.js · Node · Django · Expo</dd></div>
+      </dl>
+    </section>
+
+
+    <!-- ============ SELECTED WORK ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">01 — Selected work</p>
+          <h2 id="work-title">Four products, four very different problems.</h2>
+        </div>
+
+        <!-- Project 1: Panda ERP -->
+        <article class="case reveal">
+          <div class="case-visual visual-erp" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-bar"><i></i><i></i><i></i><span>CRM · Leads pipeline</span></div>
+              <div class="kanban">
+                <div class="col"><h5>New <b>12</b></h5>
+                  <div class="card"><strong>Wanjiru K.</strong><span>Digital Marketing</span></div>
+                  <div class="card"><strong>Brian O.</strong><span>Graphic Design</span></div>
+                  <div class="card ghost"></div>
+                </div>
+                <div class="col"><h5>Follow-up <b>8</b></h5>
+                  <div class="card"><strong>Achieng M.</strong><span>Video Production</span><em class="tag-warn">Call today</em></div>
+                  <div class="card ghost"></div>
+                </div>
+                <div class="col"><h5>To pay <b>5</b></h5>
+                  <div class="card"><strong>Kevin M.</strong><span>Web Development</span><em class="tag-ok">KSh 15,000</em></div>
+                </div>
+                <div class="col"><h5>Enrolled <b>21</b></h5>
+                  <div class="card done"><strong>Faith N.</strong><span>Adm. 2026/12/0042</span></div>
+                  <div class="card done"><strong>Peter W.</strong><span>Adm. 2026/12/0041</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="case-body">
+            <p class="case-meta"><span>Business system</span><span>2026</span></p>
+            <h3>Panda ERP</h3>
+            <p class="case-summary">The day-to-day system for Panda Tech Institute, an online training institute in Kenya. It runs the work Odoo would: from a lead's first call to admission, fees and the accounts.</p>
+            <ul class="points">
+              <li>Lead pipeline with Excel import, auto-assignment and follow-ups that can't slip</li>
+              <li>Admission numbers and PDF admission letters generated on enrolment</li>
+              <li>Fee plans, reminders, scholarships, refunds and double-entry accounting</li>
+              <li>M-Pesa statement import that matches payments by code and flags the rest</li>
+            </ul>
+            <p class="stack">React · Node.js · Express · SQLite · PDFKit · <span data-count="126">126</span> automated tests</p>
+          </div>
+        </article>
+
+        <!-- Project 2: Mediacrest -->
+        <article class="case case-flip reveal">
+          <div class="case-visual visual-shot" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-bar"><i></i><i></i><i></i><span>mediacrestcollege.com</span></div>
+              <div class="shot-frame"><img src="assets/img/mediacrest-full.jpg" alt="" loading="lazy" width="1000" height="2500"></div>
+            </div>
+          </div>
+          <div class="case-body">
+            <p class="case-meta"><span>Website</span><span>Live</span></p>
+            <h3>Mediacrest Training College</h3>
+            <p class="case-summary">The public website of a TVETA-accredited college. It's built to turn visitors into applicants: courses, scholarships and an online application that reaches the admissions team straight away.</p>
+            <ul class="points">
+              <li>Course catalogue, scholarship campaigns and intake announcements</li>
+              <li>Online application form with instant email notifications</li>
+              <li>WhatsApp and "Apply now" shortcuts on every page, built for phones first</li>
+            </ul>
+            <p class="stack">React · Vite · Tailwind CSS · Express · Nodemailer</p>
+            <a class="link-arrow" href="https://mediacrestcollege.com/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- Project 3: Tule -->
+        <article class="case reveal">
+          <div class="case-visual visual-phone" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-screen">
+                <p class="tule-hi">Habari! 👋</p>
+                <p class="tule-q">Tule nini leo?</p>
+                <div class="chips"><span class="on">Quick</span><span>Under KSh 300</span><span>Comfort</span></div>
+                <div class="meal"><img src="assets/img/biryani.webp" alt="" loading="lazy"><div><strong>Biryani</strong><span>60 min · Rice &amp; grains</span></div></div>
+                <div class="meal"><img src="assets/img/avocado-chapati.webp" alt="" loading="lazy"><div><strong>Avocado &amp; chapati</strong><span>15 min · Budget</span></div></div>
+                <div class="meal"><img src="assets/img/bhajia.webp" alt="" loading="lazy"><div><strong>Bhajia</strong><span>30 min · Snack</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="case-body">
+            <p class="case-meta"><span>Mobile app</span><span>Android &amp; iPhone</span></p>
+            <h3>Tule</h3>
+            <p class="case-summary">"Tule nini leo?" (What shall we eat today?) A meal app for Kenyan households. It suggests what to cook from your mood, budget, time or what's already in the kitchen.</p>
+            <ul class="points">
+              <li><span data-count="131">131</span> Kenyan meals, filtered by mood, budget, cooking time and ingredients</li>
+              <li>Week and month meal plans with an automatic shopping list</li>
+              <li>Tracks the week across the five Kenyan food groups</li>
+              <li>Google and Apple sign-in, reminders and cloud sync</li>
+            </ul>
+            <p class="stack">Expo · React Native · TypeScript · Firebase · Zustand</p>
+          </div>
+        </article>
+
+        <!-- Project 4: iSOKO -->
+        <article class="case case-flip reveal">
+          <div class="case-visual visual-dash" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-bar"><i></i><i></i><i></i><span>iSOKO · Dashboard</span></div>
+              <div class="dash">
+                <aside><b></b><b class="on"></b><b></b><b></b><b></b></aside>
+                <div class="dash-main">
+                  <div class="tiles">
+                    <div><span>Sales this week</span><strong>KSh <span data-count="48200">48,200</span></strong></div>
+                    <div><span>Low stock</span><strong><span data-count="7">7</span> items</strong></div>
+                    <div><span>New members</span><strong>+<span data-count="14">14</span></strong></div>
+                  </div>
+                  <div class="bars">
+                    <i style="--h:42%;--n:0"></i><i style="--h:58%;--n:1"></i><i style="--h:36%;--n:2"></i><i style="--h:71%;--n:3"></i><i style="--h:64%;--n:4"></i><i style="--h:88%;--n:5"></i><i style="--h:76%;--n:6"></i>
+                  </div>
+                  <div class="rows"><b></b><b></b><b></b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="case-body">
+            <p class="case-meta"><span>Web platform</span><span>SaaS</span></p>
+            <h3>iSOKO 2.0</h3>
+            <p class="case-summary">A business platform for small traders and the associations they belong to. Sales, stock, suppliers and expenses sit in one place, next to association membership and approvals.</p>
+            <ul class="points">
+              <li>Sales, inventory, supplier and expense tracking with profit and loss reports</li>
+              <li>Association registration with document upload and admin approval workflows</li>
+              <li>Secure sign-in (OAuth 2.0 with PKCE) and role-based access control</li>
+            </ul>
+            <p class="stack">Next.js 16 · React 19 · TypeScript · RTK Query · Tailwind · shadcn/ui</p>
+          </div>
+        </article>
+
+        <!-- More projects -->
+        <div class="more reveal">
+          <h3 class="more-title">More projects</h3>
+          <ul class="more-list">
+            <li>
+              <span class="more-name">Charles Mordecai LMS</span>
+              <span class="more-desc">Learning platform with student portal, courses, applications, events and billing</span>
+              <span class="more-stack">Django · Tailwind</span>
+            </li>
+            <li>
+              <span class="more-name">Mediacrest Foundation</span>
+              <span class="more-desc">Website for a community development foundation</span>
+              <span class="more-stack">HTML · CSS · JS</span>
+            </li>
+            <li>
+              <span class="more-name">ONYX Precision Fitness</span>
+              <span class="more-desc">Marketing site for a fitness club</span>
+              <span class="more-stack">Next.js · Tailwind</span>
+            </li>
+            <li>
+              <span class="more-name">Construction &amp; real estate</span>
+              <span class="more-desc">Company website showcasing projects and listings</span>
+              <span class="more-stack">HTML · CSS · JS</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section section-alt" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">02 — Services</p>
+          <h2 id="services-title">What I can build for you.</h2>
+        </div>
+        <div class="services">
+          <div class="service reveal">
+            <span class="num">A</span>
+            <h3>Websites</h3>
+            <p>Fast, phone-friendly websites for schools, NGOs and businesses, built to turn visitors into enquiries, applications and sales.</p>
+          </div>
+          <div class="service reveal">
+            <span class="num">B</span>
+            <h3>Business systems</h3>
+            <p>CRMs, ERPs, student portals and dashboards shaped around how your team already works, with no spreadsheets to chase.</p>
+          </div>
+          <div class="service reveal">
+            <span class="num">C</span>
+            <h3>Mobile apps</h3>
+            <p>Android and iPhone apps from a single codebase, with sign-in, notifications and offline-friendly data.</p>
+          </div>
+          <div class="service reveal">
+            <span class="num">D</span>
+            <h3>Integrations</h3>
+            <p>M-Pesa payment matching, email and SMS reminders, WhatsApp shortcuts, Google sign-in and data imports from Excel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">03 — Process</p>
+          <h2 id="process-title">Built in stages. You see each one before the next begins.</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><h3>Understand</h3><p>We map how your work runs today: the people, the steps and the spreadsheets.</p></li>
+          <li class="reveal"><h3>Build in stages</h3><p>Small, usable pieces delivered one at a time. Nothing moves forward without your OK.</p></li>
+          <li class="reveal"><h3>Test properly</h3><p>Automated tests and checks on real phones and browsers before anything goes live.</p></li>
+          <li class="reveal"><h3>Launch &amp; support</h3><p>Hosting, backups, staff guides and a period of fixes once your team starts using it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="about-text reveal">
+          <p class="kicker">04 — About</p>
+          <h2 id="about-title">Software that fits how Kenyan businesses really work.</h2>
+          <p>I'm Isaac, a developer based in Kenya. I like the problems that sit between a business and its customers: an applicant who needs a quick reply, a fee that needs following up, a payment that needs matching to the right student.</p>
+          <p>That means designing for M-Pesa, for KSh, for WhatsApp and for people on their phones, then backing it with code that's tested and simple for your team to use.</p>
+        </div>
+        <div class="toolbox reveal">
+          <div><h4>Frontend</h4><p>HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind CSS</p></div>
+          <div><h4>Backend</h4><p>Node.js · Express · Django · Python · REST APIs</p></div>
+          <div><h4>Mobile</h4><p>React Native · Expo · Firebase</p></div>
+          <div><h4>Data &amp; tools</h4><p>SQLite · Git · Docker · Netlify · Vercel</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="badgeCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#badgeCircle">Available for projects · Available for projects · </textPath></text>
+          <circle cx="100" cy="100" r="34"/>
+          <path class="badge-arrow" d="M86 114 L114 86 M92 86 H114 V108"/>
+        </svg>
+        <p class="kicker">05 — Contact</p>
+        <div class="contact-head reveal">
+          <h2 id="contact-title">Have a project in mind?<br><em>Let's talk.</em></h2>
+        </div>
+        <a class="contact-email" href="mailto:isaacmwalimu269@gmail.com">isaacmwalimu269@gmail.com <span aria-hidden="true">→</span></a>
+        <ul class="contact-links">
+          <li><a href="https://wa.me/254113222515" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://github.com/IsaacMwalimu" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/isaac-mwalimu" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Isaac Mwalimu. Built by hand, no templates.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
