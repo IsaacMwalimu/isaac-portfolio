@@ -7,7 +7,14 @@
   <meta name="description" content="Isaac Mwalimu is a full-stack developer in Kenya building websites, mobile apps and business systems for colleges, small businesses and startups.">
   <meta property="og:title" content="Isaac Mwalimu — Full-stack developer">
   <meta property="og:description" content="Websites, mobile apps and business systems for colleges, small businesses and startups in Kenya.">
-  <meta property="og:image" content="assets/img/mediacrest-og.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://isaacmwalimu.vercel.app/">
+  <meta property="og:image" content="https://isaacmwalimu.vercel.app/assets/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Isaac Mwalimu: I build the websites, apps and business systems that people actually use every day.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://isaacmwalimu.vercel.app/">
   <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5d45'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' text-anchor='middle' fill='%23f4f1ea'%3EI%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,6 +77,10 @@
         </div>
       </div>
 
+      <figure class="hero-photo intro" style="--d:400ms">
+        <img src="assets/img/isaac-portrait-studio.webp" alt="Isaac Mwalimu" width="720" height="960" fetchpriority="high">
+      </figure>
+
       <dl class="facts intro" style="--d:900ms">
         <div><dt>Shipped</dt><dd>Web, mobile &amp; ERP</dd></div>
         <div><dt>Clients</dt><dd>Colleges, NGOs, SMEs</dd></div>
@@ -84,51 +95,11 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="kicker">01 — Selected work</p>
-          <h2 id="work-title">Four products, four very different problems.</h2>
+          <h2 id="work-title">Seven projects, seven very different problems.</h2>
         </div>
 
-        <!-- Project 1: Panda ERP -->
+        <!-- Project 1: Mediacrest -->
         <article class="case reveal">
-          <div class="case-visual visual-erp" aria-hidden="true">
-            <div class="mock-window">
-              <div class="mock-bar"><i></i><i></i><i></i><span>CRM · Leads pipeline</span></div>
-              <div class="kanban">
-                <div class="col"><h5>New <b>12</b></h5>
-                  <div class="card"><strong>Wanjiru K.</strong><span>Digital Marketing</span></div>
-                  <div class="card"><strong>Brian O.</strong><span>Graphic Design</span></div>
-                  <div class="card ghost"></div>
-                </div>
-                <div class="col"><h5>Follow-up <b>8</b></h5>
-                  <div class="card"><strong>Achieng M.</strong><span>Video Production</span><em class="tag-warn">Call today</em></div>
-                  <div class="card ghost"></div>
-                </div>
-                <div class="col"><h5>To pay <b>5</b></h5>
-                  <div class="card"><strong>Kevin M.</strong><span>Web Development</span><em class="tag-ok">KSh 15,000</em></div>
-                </div>
-                <div class="col"><h5>Enrolled <b>21</b></h5>
-                  <div class="card done"><strong>Faith N.</strong><span>Adm. 2026/12/0042</span></div>
-                  <div class="card done"><strong>Peter W.</strong><span>Adm. 2026/12/0041</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="case-body">
-            <p class="case-meta"><span>Business system</span><span>2026</span></p>
-            <h3>Panda ERP</h3>
-            <p class="case-summary">The day-to-day system for Panda Tech Institute, an online training institute in Kenya. It runs the work Odoo would: from a lead's first call to admission, fees and the accounts.</p>
-            <ul class="points">
-              <li>Lead pipeline with Excel import, auto-assignment and follow-ups that can't slip</li>
-              <li>Admission numbers and PDF admission letters generated on enrolment</li>
-              <li>Fee plans, reminders, scholarships, refunds and double-entry accounting</li>
-              <li>M-Pesa statement import that matches payments by code and flags the rest</li>
-            </ul>
-            <p class="stack">React · Node.js · Express · SQLite · PDFKit · <span data-count="126">126</span> automated tests</p>
-            <p class="case-note">Private · available on request</p>
-          </div>
-        </article>
-
-        <!-- Project 2: Mediacrest -->
-        <article class="case case-flip reveal">
           <div class="case-visual visual-shot" aria-hidden="true">
             <div class="mock-window">
               <div class="mock-bar"><i></i><i></i><i></i><span>mediacrestcollege.com</span></div>
@@ -149,18 +120,11 @@
           </div>
         </article>
 
-        <!-- Project 3: Tule -->
-        <article class="case reveal">
+        <!-- Project 2: Tule -->
+        <article class="case case-flip reveal">
           <div class="case-visual visual-phone" aria-hidden="true">
             <div class="phone">
-              <div class="phone-screen">
-                <p class="tule-hi">Habari! 👋</p>
-                <p class="tule-q">Tule nini leo?</p>
-                <div class="chips"><span class="on">Quick</span><span>Under KSh 300</span><span>Comfort</span></div>
-                <div class="meal"><img src="assets/img/biryani.webp" alt="" loading="lazy"><div><strong>Biryani</strong><span>60 min · Rice &amp; grains</span></div></div>
-                <div class="meal"><img src="assets/img/avocado-chapati.webp" alt="" loading="lazy"><div><strong>Avocado &amp; chapati</strong><span>15 min · Budget</span></div></div>
-                <div class="meal"><img src="assets/img/bhajia.webp" alt="" loading="lazy"><div><strong>Bhajia</strong><span>30 min · Snack</span></div></div>
-              </div>
+              <div class="phone-screen phone-shot"><img src="assets/img/tule-full.webp" alt="" loading="lazy" width="500" height="4284"></div>
             </div>
           </div>
           <div class="case-body">
@@ -181,8 +145,8 @@
           </div>
         </article>
 
-        <!-- Project 4: iSOKO -->
-        <article class="case case-flip reveal">
+        <!-- Project 3: iSOKO -->
+        <article class="case reveal">
           <div class="case-visual visual-dash" aria-hidden="true">
             <div class="mock-window">
               <div class="mock-bar"><i></i><i></i><i></i><span>iSOKO · Dashboard</span></div>
@@ -215,12 +179,12 @@
           </div>
         </article>
 
-        <!-- Project 5: Picasso POS -->
-        <article class="case reveal">
+        <!-- Project 4: Picasso POS -->
+        <article class="case case-flip reveal">
           <div class="case-visual visual-shot" aria-hidden="true">
             <div class="mock-window">
               <div class="mock-bar"><i></i><i></i><i></i><span>picassopos.vercel.app</span></div>
-              <img src="assets/img/pos-till.webp" alt="" loading="lazy" width="1280" height="800">
+              <div class="shot-frame"><img src="assets/img/picasso-full.webp" alt="" loading="lazy" width="1000" height="2500"></div>
             </div>
           </div>
           <div class="case-body">
@@ -240,6 +204,76 @@
           </div>
         </article>
 
+        <!-- Project 5: Panda ERP -->
+        <article class="case reveal">
+          <div class="case-visual visual-erp" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-bar"><i></i><i></i><i></i><span>Panda ERP · sample data</span></div>
+              <div class="shot-frame"><img src="assets/img/panda-full.webp" alt="" loading="lazy" width="1000" height="2500"></div>
+            </div>
+          </div>
+          <div class="case-body">
+            <p class="case-meta"><span>Business system</span><span>2026</span></p>
+            <h3>Panda ERP</h3>
+            <p class="case-summary">The day-to-day system for Panda Tech Institute, an online training institute in Kenya. It runs the work Odoo would: from a lead's first call to admission, fees and the accounts.</p>
+            <ul class="points">
+              <li>Lead pipeline with Excel import, auto-assignment and follow-ups that can't slip</li>
+              <li>Admission numbers and PDF admission letters generated on enrolment</li>
+              <li>Fee plans, reminders, scholarships, refunds and double-entry accounting</li>
+              <li>M-Pesa statement import that matches payments by code and flags the rest</li>
+            </ul>
+            <p class="stack">React · Node.js · Express · SQLite · PDFKit · <span data-count="126">126</span> automated tests</p>
+            <p class="case-note">Private · available on request</p>
+          </div>
+        </article>
+
+        <!-- Project 6: ONYX Precision Fitness -->
+        <article class="case case-flip reveal">
+          <div class="case-visual visual-dash" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-bar"><i></i><i></i><i></i><span>onyxgymke.vercel.app</span></div>
+              <div class="shot-frame"><img src="assets/img/onyx-full.webp" alt="" loading="lazy" width="1000" height="2500"></div>
+            </div>
+          </div>
+          <div class="case-body">
+            <p class="case-meta"><span>Website</span><span>Live</span></p>
+            <h3>ONYX Precision Fitness</h3>
+            <p class="case-summary">A marketing site for a premium gym. The homepage opens with a scroll-driven scene: as you scroll, the camera travels down an athlete while labels name each muscle group.</p>
+            <ul class="points">
+              <li>Scroll-driven hero animation built with GSAP, with Lenis smooth scrolling</li>
+              <li>Pages for the training disciplines, the coaches, membership and contact</li>
+              <li>Images served through Next.js, resized for each screen</li>
+            </ul>
+            <p class="stack">Next.js 15 · React 19 · TypeScript · Tailwind CSS · GSAP · Lenis</p>
+            <div class="case-links">
+              <a class="link-arrow" href="https://onyxgymke.vercel.app" target="_blank" rel="noopener" aria-label="ONYX Precision Fitness live site">Live site <span aria-hidden="true">↗</span></a>
+              <a class="link-arrow" href="https://github.com/IsaacMwalimu/GYM-CLUB" target="_blank" rel="noopener" aria-label="ONYX Precision Fitness code on GitHub">Code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 7: Mediacrest Digital -->
+        <article class="case reveal">
+          <div class="case-visual visual-shot" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-bar"><i></i><i></i><i></i><span>mediacrestdigital.com</span></div>
+              <div class="shot-frame"><img src="assets/img/mediacrest-digital-full.webp" alt="" loading="lazy" width="1000" height="2500"></div>
+            </div>
+          </div>
+          <div class="case-body">
+            <p class="case-meta"><span>Website</span><span>Live</span></p>
+            <h3>Mediacrest Digital</h3>
+            <p class="case-summary">The website of a digital agency working across more than seven African countries. It sets out the agency's services and backs them with case studies and real results.</p>
+            <ul class="points">
+              <li>Service pages for digital marketing, websites and e-commerce, and strategy and training</li>
+              <li>Case studies with headline results, from Consumer Choice Awards Africa to Access Bank Kenya</li>
+              <li>A "Get in touch" button that stays in view on every screen</li>
+            </ul>
+            <p class="stack">Next.js</p>
+            <a class="link-arrow" href="https://mediacrestdigital.com/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
         <!-- More projects -->
         <div class="more reveal">
           <h3 class="more-title">More projects</h3>
@@ -255,15 +289,6 @@
               <span class="more-stack">HTML · CSS · JS</span>
               <span class="more-links">
                 <a href="https://mediacrest-foundation.vercel.app" target="_blank" rel="noopener" aria-label="Mediacrest Foundation live site">Live <span aria-hidden="true">↗</span></a>
-              </span>
-            </li>
-            <li>
-              <span class="more-name">ONYX Precision Fitness</span>
-              <span class="more-desc">Marketing site for a fitness club</span>
-              <span class="more-stack">Next.js · Tailwind</span>
-              <span class="more-links">
-                <a href="https://onyxgymke.vercel.app" target="_blank" rel="noopener" aria-label="ONYX Precision Fitness live site">Live <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/IsaacMwalimu/GYM-CLUB" target="_blank" rel="noopener" aria-label="ONYX Precision Fitness code on GitHub">Code <span aria-hidden="true">↗</span></a>
               </span>
             </li>
             <li>
@@ -360,8 +385,11 @@
           <h2 id="contact-title">Have a project in mind?<br><em>Let's talk.</em></h2>
         </div>
         <a class="contact-email" href="mailto:isaacmwalimu269@gmail.com">isaacmwalimu269@gmail.com <span aria-hidden="true">→</span></a>
+        <a class="btn wa-btn" href="https://wa.me/254113222515?text=Hi%20Isaac%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><use href="#wa-icon"></use></svg>
+          Chat on WhatsApp <span class="wa-num">0113 222 515</span>
+        </a>
         <ul class="contact-links">
-          <li><a href="https://wa.me/254113222515" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="https://github.com/IsaacMwalimu" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/isaac-mwalimu" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
@@ -375,6 +403,14 @@
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- WhatsApp icon, used by both WhatsApp buttons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa-icon" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C9.08 3 3.43 8.64 3.43 15.6c0 2.22.58 4.39 1.69 6.3L3.33 28.5l6.77-1.77a12.57 12.57 0 0 0 5.94 1.5h.01c6.95 0 12.61-5.65 12.61-12.61 0-3.37-1.31-6.54-3.69-8.92A12.53 12.53 0 0 0 16.04 3Zm0 23.1h-.01a10.47 10.47 0 0 1-5.34-1.46l-.38-.23-4.02 1.05 1.07-3.92-.25-.4a10.45 10.45 0 0 1-1.6-5.55c0-5.79 4.71-10.49 10.5-10.49 2.8 0 5.44 1.09 7.42 3.08a10.42 10.42 0 0 1 3.07 7.42c0 5.79-4.71 10.5-10.48 10.5Zm5.75-7.86c-.32-.16-1.87-.92-2.16-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.68.08-.32-.16-1.33-.49-2.54-1.57-.94-.84-1.57-1.87-1.75-2.18-.18-.32-.02-.49.14-.65.14-.14.32-.37.47-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.62 0 1.55 1.13 3.04 1.29 3.25.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.44.21 1.99.13.61-.09 1.87-.76 2.13-1.5.26-.74.26-1.37.18-1.5-.08-.13-.29-.21-.61-.37Z"/></symbol></svg>
+
+  <!-- WhatsApp: always in the corner, opens a chat with 0113 222 515 -->
+  <a class="wa-float" href="https://wa.me/254113222515?text=Hi%20Isaac%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Isaac on WhatsApp (0113 222 515)" title="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><use href="#wa-icon"></use></svg>
+  </a>
 
   <script src="script.js"></script>
 </body>

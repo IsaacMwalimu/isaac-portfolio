@@ -108,6 +108,14 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     document.querySelectorAll('.reveal, .steps').forEach(function (el) { revealer.observe(el); });
 
+    // Project screenshots scroll only while their card is on screen, and pause when it leaves.
+    var player = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('playing', en.isIntersecting); });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.case-visual').forEach(function (el) {
+      if (el.querySelector('.shot-frame, .phone-shot')) player.observe(el);
+    });
+
     var links = {};
     nav.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
     var spy = new IntersectionObserver(function (entries) {
@@ -124,6 +132,7 @@
     });
   } else {
     document.querySelectorAll('.reveal, .steps').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.case-visual').forEach(function (el) { el.classList.add('playing'); });
   }
 
   // ---- Mouse-only effects (skipped on phones and for reduced motion) ----

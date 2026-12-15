@@ -132,7 +132,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .menu-btn { display: none; }
 
 /* ---------- Hero ---------- */
-.hero { padding-top: clamp(56px, 10vw, 120px); padding-bottom: clamp(56px, 8vw, 96px); }
+.hero {
+  padding-top: clamp(24px, 3.5vw, 48px); padding-bottom: clamp(56px, 8vw, 96px);
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 29vw, 380px);
+  column-gap: clamp(32px, 5vw, 72px); align-items: start;
+}
+.hero > .eyebrow, .hero > .hero-title, .hero > .hero-foot { grid-column: 1; }
+.hero > .eyebrow { justify-self: start; }
+.hero > .facts { grid-column: 1 / -1; }
+.hero-photo {
+  grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0;
+  /* the photo is cut off at the waist, so fade its lower edge into the page */
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+.hero-photo img { display: block; width: 100%; height: auto; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   font: 600 13px/1 var(--label); color: var(--ink-2);
@@ -141,7 +155,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .hero-title {
   margin-top: 32px;
-  font: 400 clamp(38px, 6.3vw, 86px)/1.04 var(--serif);
+  font: 400 clamp(38px, 4.2vw, 60px)/1.06 var(--serif);
   letter-spacing: -.035em;
   max-width: 18ch;
   text-wrap: balance;
@@ -341,7 +355,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: gap .2s;
 }
 .contact-email:hover { gap: 22px; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+.wa-btn {
+  display: flex; width: fit-content; margin-top: 36px; padding: 15px 24px; font-size: 16px;
+  background: #25d366; color: #fff;
+}
+.wa-btn:hover { background: #1ebe5b; color: #fff; }
+.wa-btn svg { fill: currentColor; flex: none; }
+.wa-num { font-weight: 400; opacity: .85; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, .45); }
+@media (max-width: 400px) { .wa-num { display: none; } }
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .contact-links a {
   display: inline-block; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-size: 15px;
   border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
@@ -354,6 +376,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .footer-inner a { text-decoration: none; }
 .footer-inner a:hover { color: var(--ink); }
+@media (min-width: 561px) { .footer-inner { padding-right: 76px; } } /* room for the WhatsApp corner button */
 
 /* ---------- Reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
@@ -376,6 +399,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 860px) {
   .case, .about { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero .hero-glow { right: 0; width: 100%; }
+  .hero-photo { grid-column: 1; grid-row: auto; width: 100%; max-width: 380px; margin-top: 40px; }
   .case-flip .case-visual { order: 0; }
   .more-list li { grid-template-columns: 1fr; gap: 6px; }
   .more-stack { text-align: left; }
@@ -496,15 +522,22 @@ body::after {
 .tag-warn { animation: pulse 2.2s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 18%, transparent); } }
 
-/* Mediacrest: the real website scrolls by itself */
-.shot-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
-.shot-frame img {
-  position: absolute; inset: 0 0 auto 0; width: 100%; aspect-ratio: auto; object-fit: initial;
-  animation: pan 22s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+/* Project screenshots scroll by themselves. Each strip is exactly 4 frames tall,
+   so the frame shows 25% of it and the image travels 75%. */
+.shot-frame, .phone-shot { position: relative; overflow: hidden; }
+.shot-frame { aspect-ratio: 16 / 10; }
+.phone-shot { padding: 0; }
+.shot-frame img, .phone-shot img {
+  position: absolute; inset: 0 0 auto 0; width: 100%; height: auto; aspect-ratio: auto; object-fit: initial;
+  animation: pan 22s cubic-bezier(.3, .05, .5, 1) infinite alternate;
 }
-/* frame height / image height = 0.625 / 2.5 = 25%, so travel 75% */
-@keyframes pan { 0%, 12% { transform: translateY(0); } 88%, 100% { transform: translateY(-75%); } }
-.visual-shot:hover .shot-frame img { animation-play-state: paused; }
+/* starts moving straight away; pauses briefly only at the bottom before scrolling back */
+@keyframes pan { 0% { transform: translateY(0); } 90%, 100% { transform: translateY(-75%); } }
+/* With JavaScript, each one waits until its card is on screen (script.js adds .playing). */
+.js .shot-frame img, .js .phone-shot img { animation-play-state: paused; }
+.js .case-visual.playing .shot-frame img, .js .case-visual.playing .phone-shot img { animation-play-state: running; }
+.case-visual:hover .shot-frame img, .case-visual:hover .phone-shot img,
+.js .case-visual.playing:hover .shot-frame img, .js .case-visual.playing:hover .phone-shot img { animation-play-state: paused; }
 
 /* Tule: phone floats, meals pop in */
 .phone { animation: float 6s ease-in-out infinite; }
@@ -561,9 +594,25 @@ body::after {
 .badge .badge-arrow, .badge circle { transform-origin: 100px 100px; animation: spin 22s linear infinite reverse; }
 @media (max-width: 860px) { .badge { position: static; display: block; margin-bottom: 32px; width: 120px; } }
 
+/* ---------- WhatsApp button, fixed in the corner ---------- */
+.wa-float {
+  position: fixed; z-index: 60;
+  right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom));
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: #25d366; color: #fff; text-decoration: none;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .06);
+  transition: transform .2s cubic-bezier(.2, .7, .2, 1), background .2s;
+  animation: wa-in .5s cubic-bezier(.2, .7, .2, 1) 1.2s both;
+}
+.wa-float:hover { transform: translateY(-3px) scale(1.05); background: #1ebe5b; }
+.wa-float:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@keyframes wa-in { from { opacity: 0; transform: translateY(16px) scale(.8); } }
+@media (max-width: 560px) { .wa-float { width: 52px; height: 52px; right: 16px; bottom: 16px; } }
+@media print { .wa-float { display: none; } }
+
 /* ---------- Reduced motion: switch it all off ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .hero-glow, .shot-frame img, .phone, .tag-warn, .badge, .badge .badge-arrow, .badge circle { animation: none; }
+  .hero-glow, .shot-frame img, .phone-shot img, .phone, .tag-warn, .badge, .badge .badge-arrow, .badge circle, .wa-float { animation: none; }
   .js .hero-title:not(.split) { visibility: visible; }
   .hero-title .w > span, .js .intro, .js .case .kanban .card, .js .case .meal, .js .case .chips span, .js .case .bars i,
   .js .section-head.reveal h2, .js .about-text.reveal h2, .js .contact-head.reveal h2 {
