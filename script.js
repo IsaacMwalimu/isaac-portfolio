@@ -3,9 +3,6 @@
   var root = document.documentElement;
   root.classList.add('js');
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
   // ---- Theme toggle (remembers your choice in this browser) ----
   var toggle = document.getElementById('themeToggle');
   var meta = document.querySelector('meta[name="theme-color"]');
@@ -14,7 +11,7 @@
     if (t) return t === 'dark';
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  function syncMeta() { if (meta) meta.setAttribute('content', isDark() ? '#12110e' : '#f4f1ea'); }
+  function syncMeta() { if (meta) meta.setAttribute('content', isDark() ? '#0f1326' : '#ffffff'); }
   syncMeta();
   toggle.addEventListener('click', function () {
     var next = isDark() ? 'light' : 'dark';
@@ -35,28 +32,20 @@
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  // ---- Hero headline: split into words so they can rise in one by one ----
+  // ---- The one opening moment: the headline rises in word by word ----
   var title = document.getElementById('heroTitle');
   if (title) {
     var i = 0;
-    (function split(el) {
-      Array.prototype.slice.call(el.childNodes).forEach(function (node) {
-        if (node.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          node.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-            var w = document.createElement('span'); w.className = 'w';
-            var inner = document.createElement('span'); inner.style.setProperty('--i', i++);
-            inner.textContent = part; w.appendChild(inner); frag.appendChild(w);
-          });
-          node.parentNode.replaceChild(frag, node);
-        } else if (node.nodeType === 1) {
-          split(node);
-        }
-      });
-    })(title);
+    var frag = document.createDocumentFragment();
+    title.textContent.trim().split(/\s+/).forEach(function (word, n) {
+      if (n) frag.appendChild(document.createTextNode(' '));
+      var w = document.createElement('span'); w.className = 'w';
+      var inner = document.createElement('span'); inner.style.setProperty('--i', i++);
+      inner.textContent = word; w.appendChild(inner); frag.appendChild(w);
+    });
     title.setAttribute('aria-label', title.textContent.replace(/\s+/g, ' ').trim());
+    title.textContent = '';
+    title.appendChild(frag);
     title.classList.add('split');
   }
   requestAnimationFrame(function () {
@@ -66,48 +55,13 @@
     });
   });
 
-  // ---- Header border + reading progress bar ----
+  // ---- Header border once the page scrolls ----
   var header = document.querySelector('.site-header');
-  var bar = document.querySelector('.progress');
-  var ticking = false;
-  function onScroll() {
-    header.classList.toggle('scrolled', window.scrollY > 8);
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    if (bar) bar.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max) : 0);
-    ticking = false;
-  }
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
   onScroll();
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-  // ---- Numbers that count up when they come into view ----
-  var counters = document.querySelectorAll('[data-count]');
-  function countUp(el) {
-    var end = parseInt(el.getAttribute('data-count'), 10);
-    var start = performance.now(), dur = 1400;
-    (function frame(now) {
-      var t = Math.min(1, (now - start) / dur);
-      var eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = Math.round(end * eased).toLocaleString('en-US');
-      if (t < 1) requestAnimationFrame(frame);
-    })(start);
-  }
-
-  // ---- Reveal on scroll + highlight the current section in the nav ----
   if ('IntersectionObserver' in window) {
-    if (!reduceMotion) counters.forEach(function (el) { el.textContent = '0'; });
-
-    var revealer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('in');
-        revealer.unobserve(en.target);
-        if (!reduceMotion) en.target.querySelectorAll('[data-count]').forEach(countUp);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll('.reveal, .steps').forEach(function (el) { revealer.observe(el); });
-
     // Project screenshots scroll only while their card is on screen, and pause when it leaves.
     var player = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { en.target.classList.toggle('playing', en.isIntersecting); });
@@ -116,6 +70,7 @@
       if (el.querySelector('.shot-frame, .phone-shot')) player.observe(el);
     });
 
+    // Underline the menu item for the section you are reading
     var links = {};
     nav.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
     var spy = new IntersectionObserver(function (entries) {
@@ -131,49 +86,7 @@
       var s = document.getElementById(id); if (s) spy.observe(s);
     });
   } else {
-    document.querySelectorAll('.reveal, .steps').forEach(function (el) { el.classList.add('in'); });
     document.querySelectorAll('.case-visual').forEach(function (el) { el.classList.add('playing'); });
-  }
-
-  // ---- Mouse-only effects (skipped on phones and for reduced motion) ----
-  if (finePointer && !reduceMotion) {
-
-    // Project pictures tilt towards the cursor
-    document.querySelectorAll('.case-visual').forEach(function (v) {
-      v.addEventListener('mousemove', function (e) {
-        var r = v.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        v.classList.add('tilting');
-        v.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
-        v.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
-      });
-      v.addEventListener('mouseleave', function () {
-        v.classList.remove('tilting');
-        v.style.setProperty('--ry', '0deg');
-        v.style.setProperty('--rx', '0deg');
-      });
-    });
-
-    // Service cards: a soft light follows the cursor
-    document.querySelectorAll('.service').forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-
-    // Buttons lean towards the cursor
-    document.querySelectorAll('.btn, .nav-cta, .contact-links a').forEach(function (b) {
-      b.addEventListener('mousemove', function (e) {
-        var r = b.getBoundingClientRect();
-        var x = (e.clientX - r.left - r.width / 2) * 0.18;
-        var y = (e.clientY - r.top - r.height / 2) * 0.3;
-        b.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-      });
-      b.addEventListener('mouseleave', function () { b.style.transform = ''; });
-    });
   }
 
   // ---- Footer year ----
