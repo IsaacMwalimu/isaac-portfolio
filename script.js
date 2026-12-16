@@ -11,7 +11,7 @@
     if (t) return t === 'dark';
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  function syncMeta() { if (meta) meta.setAttribute('content', isDark() ? '#0f1326' : '#ffffff'); }
+  function syncMeta() { if (meta) meta.setAttribute('content', isDark() ? '#0e1512' : '#ffffff'); }
   syncMeta();
   toggle.addEventListener('click', function () {
     var next = isDark() ? 'light' : 'dark';
